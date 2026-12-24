@@ -1,0 +1,8 @@
+.esphome/
+.esphome-build/
+__pycache__/
+secrets.yaml
+real_secrets.yaml
+tea-light.local.yaml
+.env
+.env.*

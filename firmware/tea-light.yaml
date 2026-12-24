@@ -1,0 +1,189 @@
+esphome:
+  name: tea-light
+  friendly_name: Tea Light
+  name_add_mac_suffix: true
+  min_version: 2026.11.0
+  includes:
+    - candle_flicker.h
+  on_boot:
+    priority: -100
+    then:
+      - lambda: App.set_loop_interval(100);
+
+nrf52:
+  board: xiao_ble
+  toolchain: sdk-nrf
+  framework:
+    version: "2.9.2"
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [xiao_rgb_pwm, xiao_thread_ota, xiao_thread_low_power]
+
+xiao_rgb_pwm:
+
+xiao_thread_ota:
+
+xiao_thread_low_power:
+
+logger:
+  baud_rate: 0
+  logs:
+    preferences: WARN
+
+api:
+  reboot_timeout: 0s
+
+network:
+  enable_ipv6: true
+
+openthread:
+  device_type: MTD
+  poll_period: 1s
+  tlv: !secret thread_active_dataset_tlvs
+  force_dataset: true
+
+ota:
+  - platform: zephyr_mcumgr
+    transport:
+      udp: true
+
+switch:
+  - platform: template
+    name: Swap Green and Blue
+    id: swap_green_blue
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_state:
+      - lambda: id(candle_light).get_output()->write_state(id(candle_light));
+
+number:
+  - platform: template
+    name: Flicker Depth
+    id: flicker_depth
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 100
+    step: 1
+    initial_value: 40
+    optimistic: true
+    restore_value: true
+    update_interval: never
+  - platform: template
+    name: Flicker Speed
+    id: flicker_speed
+    unit_of_measurement: Hz
+    min_value: 1
+    max_value: 20
+    step: 1
+    initial_value: 8
+    optimistic: true
+    restore_value: true
+    update_interval: never
+  - platform: template
+    name: Flicker Dip Rate
+    id: flicker_dip_rate
+    unit_of_measurement: dips/min
+    min_value: 0
+    max_value: 60
+    step: 1
+    initial_value: 20
+    optimistic: true
+    restore_value: true
+    update_interval: never
+
+output:
+  - platform: zephyr_pwm
+    id: candle_red
+    pin:
+      number: P1.12
+      inverted: true
+    frequency: 1kHz
+  - platform: zephyr_pwm
+    id: candle_green_pwm
+    pin:
+      number: P0.02
+      inverted: true
+    frequency: 1kHz
+  - platform: zephyr_pwm
+    id: candle_blue_pwm
+    pin:
+      number: P0.03
+      inverted: true
+    frequency: 1kHz
+  - platform: template
+    id: candle_green
+    type: float
+    write_action:
+      - lambda: |-
+          auto *pin = id(swap_green_blue).state ? id(candle_blue_pwm) : id(candle_green_pwm);
+          pin->set_level(state);
+  - platform: template
+    id: candle_blue
+    type: float
+    write_action:
+      - lambda: |-
+          auto *pin = id(swap_green_blue).state ? id(candle_green_pwm) : id(candle_blue_pwm);
+          pin->set_level(state);
+
+light:
+  - platform: rgb
+    id: candle_light
+    name: Candle
+    red: candle_red
+    green: candle_green
+    blue: candle_blue
+    restore_mode: ALWAYS_OFF
+    initial_state:
+      brightness: 70%
+      red: 100%
+      green: 55%
+      blue: 0%
+    on_turn_on:
+      - lambda: App.set_loop_interval(25);
+    on_turn_off:
+      - lambda: App.set_loop_interval(100);
+    effects:
+      - lambda:
+          name: Candle Flicker
+          update_interval: 25ms
+          lambda: |-
+            static xiao_candle::CandleFlicker flicker;
+            static xiao_candle::FlickerSettings active_settings;
+            auto settings = xiao_candle::FlickerSettings{
+              id(flicker_depth).state, id(flicker_speed).state, id(flicker_dip_rate).state
+            };
+            if (!settings.valid()) {
+              settings = {};
+            }
+            const auto now = millis();
+            if (initial_run || settings.depth_percent != active_settings.depth_percent ||
+                settings.speed_hz != active_settings.speed_hz ||
+                settings.dips_per_minute != active_settings.dips_per_minute) {
+              active_settings = settings;
+              flicker.reset(now, active_settings, random_uint32());
+            }
+            auto call = it.make_call();
+            call.set_brightness(it.remote_values.get_brightness() * flicker.sample(now));
+            call.set_transition_length(0);
+            call.set_publish(false);
+            call.set_save(false);
+            call.perform();
+      - lambda:
+          name: Christmas
+          update_interval: 1s
+          lambda: |-
+            static uint8_t step = 0;
+            if (initial_run) {
+              step = 0;
+            }
+            auto call = it.make_call();
+            call.set_rgb(step == 0, step == 1, step == 2);
+            call.set_transition_length(0);
+            call.set_publish(false);
+            call.set_save(false);
+            call.perform();
+            step = (step + 1) % 3;
