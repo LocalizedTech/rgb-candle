@@ -16,3 +16,15 @@ An RGB candle running ESPHome over Thread.
 * **Swappable Tops** - Print any model to use as the top of the candle.
 * **Various Effects** - Candle flickering, Christmas mode (blinking red, green and blue).
 * **Battery Life** - 20-50 hours from initial measurements, depending on brightness and color. More accurate measurements coming soon.
+
+## Bill of Materials
+* XIAO nRF52840
+* OSTAMA51A5A (RGB LED)
+  * I've also used the following ones which work well
+  * OSTBEA5MC2B
+  * OSTAPA57E1A
+* JST-PH connector
+  * I used this since it has a small footprint, which is needed to fit in the enclosure
+* Resistors
+  * I used 150, 180, 330 Ohm, but depends on which LED you select
+* White PETG (although other materials probably work equally well)
