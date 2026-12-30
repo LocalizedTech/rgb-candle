@@ -25,6 +25,9 @@ An RGB candle running ESPHome over Thread.
   * OSTAPA57E1A
 * JST-PH connector
   * I used this since it has a small footprint, which is needed to fit in the enclosure
+* 2.54mm machined-pin female header
+  * For connecting the LED if you want to swap it easily. Otherwise you can just solder it directly to the board.
 * Resistors
   * I used 150, 180, 330 Ohm, but depends on which LED you select
-* White PETG (although other materials probably work equally well)
+* White PETG
+  * Other materials probably work equally well, but haven't tested it
