@@ -31,3 +31,9 @@ An RGB candle running ESPHome over Thread.
   * I used 150, 180, 330 Ohm, but depends on which LED you select
 * White PETG
   * Other materials probably work equally well, but haven't tested it
+
+## PCB
+
+A KiCad carrier PCB that replaces the perfboard, with an optional Qi charging variant, is in [`electronics/pcb`](electronics/pcb).
+
+<img src="electronics/pcb/renders/rgb-candle-qi-in-base.png" alt="PCB in the printed base" width="50%">
