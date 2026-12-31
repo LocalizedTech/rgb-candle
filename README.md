@@ -19,6 +19,7 @@ An RGB candle running ESPHome over Thread.
 
 ## Bill of Materials
 * XIAO nRF52840
+* Akyga LP601730 (LiPo battery, 250mAh)
 * OSTAMA51A5A (RGB LED)
   * I've also used the following ones which work well
   * OSTBEA5MC2B
