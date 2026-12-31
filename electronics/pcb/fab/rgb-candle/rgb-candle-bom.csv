@@ -1,0 +1,8 @@
+"Reference","Value","Footprint","QUANTITY"
+"J1","RGB LED (B G A R)","Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical","1"
+"J2","LiPo","Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal","1"
+"Q1","AO3401A","Package_TO_SOT_SMD:SOT-23","1"
+"R1","150R","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","1"
+"R2","180R","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","1"
+"R3","330R","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","1"
+"U1","XIAO nRF52840","rgb-candle:XIAO_nRF52840_Flush_Back","1"

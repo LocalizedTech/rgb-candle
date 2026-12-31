@@ -6,3 +6,9 @@ real_secrets.yaml
 tea-light.local.yaml
 .env
 .env.*
+
+# KiCad
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
