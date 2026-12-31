@@ -55,13 +55,14 @@ The clearance is computed by `gen_pcb.py` from geometry measured in the STL; the
 
 - **BAT pad positions** come from Seeed's official `XIAO-nRF52840-SMD` footprint. Print the board 1:1 and check against your module.
 - **Battery connector and polarity**: JST-PH has no standard polarity. `+` is J2 pin 1. Q1 protects against reversal, but check before plugging in.
-- **Qi module**: no specific product chosen. Requirements: 5 V output, coil ≤ Ø31 mm, ferrite backing. Coupling through 1.6 mm of PETG is not measured.
+- **Qi module**: no ready-made receiver with a coil ≤ Ø31 mm was found at EU sellers (smallest: 41×29 mm), so the Qi variant has no matching receiver yet. See [BOM.md](BOM.md).
 - **3D models** of the XIAO, LED, battery and coil are simplified (boxes and cylinders), for clearance checks only.
 
 ## Files
 
 - `gen_sch.py` (netlist, single source of truth), `gen_3d.py` (3D models), `gen_pcb.py` (boards + fit check).
 - `fab/<variant>/`: gerbers + drill (zip), BOM, placement, schematic PDF.
+- [BOM.md](BOM.md): full bill of materials with EU suppliers and prices.
 - `renders/`: renders. `*-preview.kicad_pcb` are the boards with the cut-away enclosure, for 3D viewing only.
 
 Regenerate everything (macOS path of KiCad's bundled Python):
